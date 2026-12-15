@@ -125,7 +125,10 @@ BEGIN
     FROM sys.dm_exec_query_stats AS qs
     CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) AS st
     CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) AS qp
-    WHERE st.text LIKE @marker + N'%'
+    -- sp_executesql puts its parameter list in front of the text, so the
+    -- marker is searched anywhere in it, not only at the start.
+    WHERE CHARINDEX(@marker, st.text) > 0
+      AND st.text NOT LIKE N'%sys.dm_exec_query_stats%'
     ORDER BY qs.last_execution_time DESC;
 
     INSERT INTO perf.benchmark_summary (scenario_code, phase, median_ms, logical_reads, result_rows, result_checksum, plan_xml)

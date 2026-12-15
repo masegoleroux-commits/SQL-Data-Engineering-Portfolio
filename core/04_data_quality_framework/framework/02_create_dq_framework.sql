@@ -2,7 +2,7 @@
    02_create_dq_framework.sql
    A metadata-driven data quality engine.
 
-   Each check is a ROW in dq.rule holding a query that returns the FAILING
+   Each check is a ROW in dq.rule_catalog holding a query that returns the FAILING
    rows. One procedure, dq.usp_run_checks, loops over the active rules, runs
    each query with dynamic SQL and records:
      how many rows failed, the % failed, PASS / WARN / FAIL / ERROR,
@@ -24,7 +24,7 @@ DROP TABLE IF EXISTS dq.quarantine;
 DROP TABLE IF EXISTS dq.result;
 DROP TABLE IF EXISTS dq.run;
 DROP TABLE IF EXISTS dq.accepted_value;
-DROP TABLE IF EXISTS dq.rule;
+DROP TABLE IF EXISTS dq.rule_catalog;
 DROP TABLE IF EXISTS dq.setting;
 GO
 
@@ -43,7 +43,7 @@ INSERT INTO dq.setting VALUES
     ('max_quantity',      1000,  N'Highest believable quantity on one order line');
 
 /* ---- Rule registry ------------------------------------------------------ */
-CREATE TABLE dq.rule (
+CREATE TABLE dq.rule_catalog (
     rule_id           INT IDENTITY(1, 1) NOT NULL,
     rule_code         VARCHAR(50)    NOT NULL,
     quality_dimension VARCHAR(20)    NOT NULL,
@@ -95,7 +95,7 @@ CREATE TABLE dq.result (
     duration_ms     INT            NULL,
     CONSTRAINT pk_dq_result PRIMARY KEY (run_id, rule_id),
     CONSTRAINT fk_dq_result_run  FOREIGN KEY (run_id)  REFERENCES dq.run (run_id) ON DELETE CASCADE,
-    CONSTRAINT fk_dq_result_rule FOREIGN KEY (rule_id) REFERENCES dq.rule (rule_id),
+    CONSTRAINT fk_dq_result_rule FOREIGN KEY (rule_id) REFERENCES dq.rule_catalog (rule_id),
     CONSTRAINT ck_dq_result_status CHECK (status IN ('PASS', 'WARN', 'FAIL', 'ERROR')),
     CONSTRAINT ck_dq_result_json CHECK (failed_sample IS NULL OR ISJSON(failed_sample) = 1)
 );
@@ -133,7 +133,7 @@ BEGIN
 
     DECLARE rule_cursor CURSOR LOCAL FAST_FORWARD FOR
         SELECT rule_id, failing_rows_sql, total_rows_sql, severity, threshold_pct
-        FROM dq.rule
+        FROM dq.rule_catalog
         WHERE is_active = 1
           AND (@dimension IS NULL OR quality_dimension = @dimension)
         ORDER BY rule_id;

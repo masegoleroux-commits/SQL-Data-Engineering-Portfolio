@@ -62,9 +62,7 @@ CREATE TABLE bronze.tracking_home_header (
     ball_y         VARCHAR(20) NULL
 );
 
-BULK INSERT bronze.tracking_home_header
-FROM '$(DataPath)\tracking_home_5hz.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 1, LASTROW = 3, ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.tracking_home_header FROM ''$(DataPath)\tracking_home_5hz.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 1, LASTROW = 3, ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.tracking_home;
 CREATE TABLE bronze.tracking_home (
@@ -103,9 +101,7 @@ CREATE TABLE bronze.tracking_home (
     ball_y         VARCHAR(20) NULL
 );
 
-BULK INSERT bronze.tracking_home
-FROM '$(DataPath)\tracking_home_5hz.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 4, ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.tracking_home FROM ''$(DataPath)\tracking_home_5hz.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 4, ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.tracking_away_header;
 CREATE TABLE bronze.tracking_away_header (
@@ -144,9 +140,7 @@ CREATE TABLE bronze.tracking_away_header (
     ball_y         VARCHAR(20) NULL
 );
 
-BULK INSERT bronze.tracking_away_header
-FROM '$(DataPath)\tracking_away_5hz.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 1, LASTROW = 3, ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.tracking_away_header FROM ''$(DataPath)\tracking_away_5hz.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 1, LASTROW = 3, ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.tracking_away;
 CREATE TABLE bronze.tracking_away (
@@ -185,9 +179,7 @@ CREATE TABLE bronze.tracking_away (
     ball_y         VARCHAR(20) NULL
 );
 
-BULK INSERT bronze.tracking_away
-FROM '$(DataPath)\tracking_away_5hz.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 4, ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.tracking_away FROM ''$(DataPath)\tracking_away_5hz.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 4, ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.match_events;
 CREATE TABLE bronze.match_events (
@@ -207,9 +199,7 @@ CREATE TABLE bronze.match_events (
     end_y                        NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.match_events
-FROM '$(DataPath)\match_events.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.match_events FROM ''$(DataPath)\match_events.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'tracking_home', COUNT(*) FROM bronze.tracking_home UNION ALL

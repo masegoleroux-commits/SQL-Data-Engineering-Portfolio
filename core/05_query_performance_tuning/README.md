@@ -8,7 +8,7 @@ Seven slow queries that show up in almost every transactional system, run agains
 
 **Skills shown:** benchmark harness with warm-up and median timing, logical reads as the stable measure, result checksums, reading execution plans from the plan cache, SARGable predicates, covering and filtered indexes, keyset pagination, monthly partitioning with partition elimination, control experiments.
 
-<!-- <img src="screenshots/02_results.png" width="800" height="400" alt="Results"> -->
+<img src="screenshots/02_results.png" width="800" height="400" alt="Results">
 
 ## The seven problems
 
@@ -24,11 +24,11 @@ Seven slow queries that show up in almost every transactional system, run agains
 
 Two control experiments run the original S1 and S5 queries after the new indexes exist, to show that the index alone does not help while the predicate still wraps the column in a function.
 
-<!-- <img src="screenshots/01_plan_before.png" width="800" height="400" alt="Plan before"> -->
+<img src="screenshots/01_plan_before.png" width="800" height="400" alt="Plan before">
 
-<!-- <img src="screenshots/03_plan_after.png" width="800" height="400" alt="Plan after"> -->
+<img src="screenshots/03_plan_after.png" width="800" height="400" alt="Plan after">
 
-<!-- <img src="screenshots/04_partitions.png" width="800" height="400" alt="Partitions"> -->
+<img src="screenshots/04_partitions.png" width="800" height="400" alt="Partitions">
 
 ## The harness (`perf.usp_benchmark`)
 
@@ -42,7 +42,7 @@ Two control experiments run the original S1 and S5 queries after the new indexes
 
 Every tuned query: same result checksum as the slow one; at least `min_speedup` (a business parameter, default 2) times faster; far fewer logical reads; the expected index appears in the saved plan.
 
-<!-- <img src="screenshots/05_tests.png" width="800" height="400" alt="Tests"> -->
+<img src="screenshots/05_tests.png" width="800" height="400" alt="Tests">
 
 ## Results
 

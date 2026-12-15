@@ -29,9 +29,7 @@ CREATE TABLE bronze.premier_league_transfers (
     country                      NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.premier_league_transfers
-FROM '$(DataPath)\premier_league_transfers.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.premier_league_transfers FROM ''$(DataPath)\premier_league_transfers.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'premier_league_transfers', COUNT(*) FROM bronze.premier_league_transfers;

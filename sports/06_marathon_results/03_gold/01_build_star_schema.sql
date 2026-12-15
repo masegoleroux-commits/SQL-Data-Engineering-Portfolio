@@ -1,7 +1,7 @@
 /* =============================================================================
    01_build_star_schema.sql
    dim_runner      one finisher, with age group from ops.age_group
-   dim_checkpoint  one timing mat (copied from ops.checkpoint)
+   dim_checkpoint  one timing mat (copied from ops.checkpoint_ref)
    fact_result     GRAIN: one finisher
    fact_segment    GRAIN: one finisher between two consecutive recorded
                    mats. If a mat is missing, the segment runs from the
@@ -34,11 +34,11 @@ INNER JOIN ops.age_group AS g ON r.age BETWEEN g.min_age AND g.max_age;
 
 CREATE TABLE gold.dim_checkpoint (
     checkpoint_no  INT            NOT NULL PRIMARY KEY,
-    checkpoint     VARCHAR(10)    NOT NULL,
+    checkpoint_name     VARCHAR(10)    NOT NULL,
     km             DECIMAL(7, 4)  NOT NULL
 );
 
-INSERT INTO gold.dim_checkpoint SELECT checkpoint_no, checkpoint, km FROM ops.checkpoint;
+INSERT INTO gold.dim_checkpoint SELECT checkpoint_no, checkpoint_name, km FROM ops.checkpoint_ref;
 
 CREATE TABLE gold.fact_result (
     bib               VARCHAR(10)  NOT NULL PRIMARY KEY REFERENCES gold.dim_runner (bib),
@@ -82,7 +82,7 @@ WITH recorded AS (
            LAG(s.elapsed_seconds) OVER (PARTITION BY s.bib ORDER BY s.checkpoint_no) AS prev_secs,
            LAG(c.km)              OVER (PARTITION BY s.bib ORDER BY s.checkpoint_no) AS prev_km
     FROM silver.split AS s
-    INNER JOIN ops.checkpoint AS c ON c.checkpoint_no = s.checkpoint_no
+    INNER JOIN ops.checkpoint_ref AS c ON c.checkpoint_no = s.checkpoint_no
     WHERE s.elapsed_seconds IS NOT NULL
 )
 INSERT INTO gold.fact_segment

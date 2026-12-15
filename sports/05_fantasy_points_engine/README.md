@@ -8,7 +8,7 @@ A compact SQL Server project that rebuilds the 2023-24 Fantasy Premier League sc
 
 **Skills shown:** table-driven business rules, unpivoting to an event model, a rules engine as one join, row-level reconciliation against a published figure, double-gameweek grain, rolling-window forecasting, forecast evaluation.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## Why rules in a table
 
@@ -60,7 +60,7 @@ The key is player + fixture, not player + gameweek. In double gameweeks a player
 - Clean sheets only appear for 60+ minutes with no goals conceded.
 - No player has two fixtures at the same kick-off.
 
-<!-- <img src="screenshots/02_reconciliation.png" width="800" height="400" alt="Reconciliation"> -->
+<img src="screenshots/02_reconciliation.png" width="800" height="400" alt="Reconciliation">
 
 ## Business parameters
 
@@ -78,7 +78,7 @@ The key is player + fixture, not player + gameweek. In double gameweeks a player
 3. What-if: rule set 2 makes keeper goals worth 10 and scores every 2 saves instead of 3. Goalkeepers gain up to 29 points and move up the overall ranking, with no change to the engine
 4. Points per 90 minutes by position
 
-<!-- <img src="screenshots/03_what_if.png" width="800" height="400" alt="What if"> -->
+<img src="screenshots/03_what_if.png" width="800" height="400" alt="What if">
 
 ## Form forecast
 `06_ml/01_form_forecast.sql` asks whether a player's recent form predicts his next score better than the game's own published forecast (xP). For 9,265 fixtures where the player had at least four previous appearances:
@@ -92,7 +92,7 @@ The key is player + fixture, not player + gameweek. In double gameweeks a player
 
 The honest result is that recent form on its own is no better than guessing the average: fantasy scores are noisy enough that four matches tell you very little. The published forecast, which uses fixture difficulty and underlying statistics, is clearly better. This is a useful finding for anyone picking a team on form.
 
-<!-- <img src="screenshots/04_forecast.png" width="800" height="400" alt="Forecast"> -->
+<img src="screenshots/04_forecast.png" width="800" height="400" alt="Forecast">
 
 ## How to run
 

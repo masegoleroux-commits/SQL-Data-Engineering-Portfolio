@@ -8,7 +8,7 @@ Four monthly CRM snapshots loaded into a customer dimension that keeps history: 
 
 **Skills shown:** SCD Type 0 / 1 / 2 decided per column and stored as data, `MERGE` with `OUTPUT $action`, change detection with hashes, cleaning before comparing, guard rails, one transaction per batch, load audit, point-in-time joins, structural and behavioural tests.
 
-<!-- <img src="screenshots/01_customer_versions.png" width="800" height="400" alt="Customer versions"> -->
+<img src="screenshots/01_customer_versions.png" width="800" height="400" alt="Customer versions">
 
 ## Column policy (`dbo.scd_column_policy`)
 
@@ -32,9 +32,9 @@ All steps run in one transaction, so a failure leaves nothing half-loaded:
 
 `dbo.usp_resolve_order_keys` gives every order the customer version valid on the order date.
 
-<!-- <img src="screenshots/02_load_audit.png" width="800" height="400" alt="Load audit"> -->
+<img src="screenshots/02_load_audit.png" width="800" height="400" alt="Load audit">
 
-<!-- <img src="screenshots/03_point_in_time.png" width="800" height="400" alt="Point in time"> -->
+<img src="screenshots/03_point_in_time.png" width="800" height="400" alt="Point in time">
 
 ## Test data with known answers
 
@@ -51,7 +51,7 @@ The four batches are generated with arithmetic on the customer id, so every expe
 
 16 checks in two groups. Structural rules that must hold for any data: one current row per customer, no gaps or overlaps between versions, contiguous version numbers. Behaviour for these batches: the expected counts are derived from the change rules, not copied from the output. A rejected out-of-order batch is also tested.
 
-<!-- <img src="screenshots/04_tests.png" width="800" height="400" alt="Tests"> -->
+<img src="screenshots/04_tests.png" width="800" height="400" alt="Tests">
 
 ## How to run
 

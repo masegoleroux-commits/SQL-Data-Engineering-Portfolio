@@ -30,9 +30,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- premier-league_2223.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\premier-league_2223.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\premier-league_2223.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'premier-league_2223.csv', COUNT(*) FROM raw.match_landing;
@@ -48,9 +46,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- premier-league_2324.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\premier-league_2324.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\premier-league_2324.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'premier-league_2324.csv', COUNT(*) FROM raw.match_landing;
@@ -66,9 +62,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- premier-league_2425.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\premier-league_2425.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\premier-league_2425.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'premier-league_2425.csv', COUNT(*) FROM raw.match_landing;
@@ -84,9 +78,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- la-liga_2223.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\la-liga_2223.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\la-liga_2223.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'la-liga_2223.csv', COUNT(*) FROM raw.match_landing;
@@ -102,9 +94,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- la-liga_2324.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\la-liga_2324.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\la-liga_2324.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'la-liga_2324.csv', COUNT(*) FROM raw.match_landing;
@@ -120,9 +110,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- la-liga_2425.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\la-liga_2425.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\la-liga_2425.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'la-liga_2425.csv', COUNT(*) FROM raw.match_landing;
@@ -138,9 +126,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- serie-a_2223.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\serie-a_2223.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\serie-a_2223.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'serie-a_2223.csv', COUNT(*) FROM raw.match_landing;
@@ -156,9 +142,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- serie-a_2324.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\serie-a_2324.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\serie-a_2324.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'serie-a_2324.csv', COUNT(*) FROM raw.match_landing;
@@ -174,9 +158,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- serie-a_2425.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\serie-a_2425.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\serie-a_2425.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'serie-a_2425.csv', COUNT(*) FROM raw.match_landing;
@@ -192,9 +174,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- bundesliga_2223.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\bundesliga_2223.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\bundesliga_2223.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'bundesliga_2223.csv', COUNT(*) FROM raw.match_landing;
@@ -210,9 +190,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- bundesliga_2324.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\bundesliga_2324.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\bundesliga_2324.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'bundesliga_2324.csv', COUNT(*) FROM raw.match_landing;
@@ -228,9 +206,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- bundesliga_2425.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\bundesliga_2425.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\bundesliga_2425.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'bundesliga_2425.csv', COUNT(*) FROM raw.match_landing;
@@ -246,9 +222,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- ligue-1_2223.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\ligue-1_2223.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\ligue-1_2223.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'ligue-1_2223.csv', COUNT(*) FROM raw.match_landing;
@@ -264,9 +238,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- ligue-1_2324.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\ligue-1_2324.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\ligue-1_2324.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'ligue-1_2324.csv', COUNT(*) FROM raw.match_landing;
@@ -282,9 +254,7 @@ TRUNCATE TABLE raw.match_landing;
 GO
 
 -- ligue-1_2425.csv
-BULK INSERT raw.v_match_landing
-FROM '$(DataPath)\ligue-1_2425.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT raw.v_match_landing FROM ''$(DataPath)\ligue-1_2425.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO raw.load_log (file_name, rows_loaded)
 SELECT 'ligue-1_2425.csv', COUNT(*) FROM raw.match_landing;

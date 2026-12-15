@@ -211,7 +211,7 @@ Cross-domain questions, such as whether the best dribblers draw the most fouls o
 
 <!--
 <p align="center">
-  <img src="screenshots/execution_plan.png" alt="Execution plan" width="800" height="400">
+  <img src="screenshots/io_statistics.png" alt="IO statistics for the club roll-up query" width="800" height="400">
 </p>
 -->
 

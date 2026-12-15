@@ -18,9 +18,7 @@ CREATE TABLE bronze.api_landing (
     raw_document  NVARCHAR(MAX)  NULL
 );
 
-BULK INSERT bronze.api_landing
-FROM '$(DataPath)\api_landing.jsonl'
-WITH (FIELDTERMINATOR = '\t', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
+EXEC (N'BULK INSERT bronze.api_landing FROM ''$(DataPath)\api_landing.jsonl'' WITH (FIELDTERMINATOR = ''\t'', ROWTERMINATOR = ''0x0a'', CODEPAGE = ''65001'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'api_landing', COUNT(*) FROM bronze.api_landing;

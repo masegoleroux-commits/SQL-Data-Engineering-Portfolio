@@ -8,7 +8,7 @@ A compact SQL Server project on the 2023 Formula 1 season: 22 Grands Prix, 6 spr
 
 **Skills shown:** conformed dimensions across sources, matching rules with a steward override, repairing malformed values, mixed-format text parsing, table-driven points, running totals, "mathematically decided" logic, least-squares regression in SQL.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## Data stages
 
@@ -74,7 +74,7 @@ The rebuilt tables match the official 2023 results: Verstappen 575, Perez 285, H
 3. Teammate qualifying head-to-heads, using the last session both drivers reached
 4. Reliability and places gained by team
 
-<!-- <img src="screenshots/02_title_race.png" width="800" height="400" alt="Title race"> -->
+<img src="screenshots/02_title_race.png" width="800" height="400" alt="Title race">
 
 ## Grid to finish model
 `06_ml/01_finish_from_grid.sql` fits a straight line from grid position to finishing position using the least-squares formulas written directly in SQL (slope = covariance ÷ variance). It trains on rounds 1 to 15 and tests on the rest.
@@ -88,7 +88,7 @@ The rebuilt tables match the official 2023 results: Verstappen 575, Perez 285, H
 
 A slope below 1 is the interesting part: drivers starting near the back tend to gain places and drivers at the front tend to lose a few, partly because retirements shuffle the order. The grid explains a bit over a third of the finishing order.
 
-<!-- <img src="screenshots/03_model.png" width="800" height="400" alt="Model"> -->
+<img src="screenshots/03_model.png" width="800" height="400" alt="Model">
 
 ## How to run
 

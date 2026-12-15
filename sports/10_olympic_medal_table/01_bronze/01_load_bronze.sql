@@ -21,9 +21,7 @@ CREATE TABLE bronze.noc_regions (
 
 -- this file ends its lines with a carriage return only (old Mac style),
 -- not a line feed, so the row terminator is 0x0d
-BULK INSERT bronze.noc_regions
-FROM '$(DataPath)\noc_regions.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0d', TABLOCK);
+EXEC (N'BULK INSERT bronze.noc_regions FROM ''$(DataPath)\noc_regions.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0d'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.athlete_events_1992_2016;
 CREATE TABLE bronze.athlete_events_1992_2016 (
@@ -44,9 +42,7 @@ CREATE TABLE bronze.athlete_events_1992_2016 (
     medal                        NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.athlete_events_1992_2016
-FROM '$(DataPath)\athlete_events_1992_2016.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.athlete_events_1992_2016 FROM ''$(DataPath)\athlete_events_1992_2016.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'noc_regions', COUNT(*) FROM bronze.noc_regions UNION ALL

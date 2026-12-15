@@ -37,9 +37,7 @@ CREATE TABLE bronze.raptor_player_seasons (
     pace_impact                  NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.raptor_player_seasons
-FROM '$(DataPath)\raptor_player_seasons.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.raptor_player_seasons FROM ''$(DataPath)\raptor_player_seasons.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'raptor_player_seasons', COUNT(*) FROM bronze.raptor_player_seasons;

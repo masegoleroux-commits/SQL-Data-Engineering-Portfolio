@@ -95,6 +95,6 @@ EXEC dq.usp_register_rule
     N'SELECT 1';
 
 SELECT rule_id, rule_code, quality_dimension, severity, threshold_pct, description
-FROM dq.rule
+FROM dq.rule_catalog
 ORDER BY rule_id;
 GO

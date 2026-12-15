@@ -34,9 +34,7 @@ CREATE TABLE bronze.tournaments (
     final                        NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.tournaments
-FROM '$(DataPath)\tournaments.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.tournaments FROM ''$(DataPath)\tournaments.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'tournaments', COUNT(*) FROM bronze.tournaments;
@@ -60,9 +58,7 @@ CREATE TABLE bronze.teams (
     federation_wikipedia_link    NVARCHAR(1000) NULL
 );
 
-BULK INSERT bronze.teams
-FROM '$(DataPath)\teams.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.teams FROM ''$(DataPath)\teams.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'teams', COUNT(*) FROM bronze.teams;
@@ -109,9 +105,7 @@ CREATE TABLE bronze.matches (
     draw                         NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.matches
-FROM '$(DataPath)\matches.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.matches FROM ''$(DataPath)\matches.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'matches', COUNT(*) FROM bronze.matches;
@@ -148,9 +142,7 @@ CREATE TABLE bronze.goals (
     penalty                      NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.goals
-FROM '$(DataPath)\goals.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.goals FROM ''$(DataPath)\goals.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'goals', COUNT(*) FROM bronze.goals;
@@ -186,9 +178,7 @@ CREATE TABLE bronze.bookings (
     sending_off                  NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.bookings
-FROM '$(DataPath)\bookings.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.bookings FROM ''$(DataPath)\bookings.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'bookings', COUNT(*) FROM bronze.bookings;
@@ -211,9 +201,7 @@ CREATE TABLE bronze.players (
     player_wikipedia_link        NVARCHAR(1000) NULL
 );
 
-BULK INSERT bronze.players
-FROM '$(DataPath)\players.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.players FROM ''$(DataPath)\players.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'players', COUNT(*) FROM bronze.players;
@@ -244,9 +232,7 @@ CREATE TABLE bronze.player_appearances (
     substitute                   NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.player_appearances
-FROM '$(DataPath)\player_appearances.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.player_appearances FROM ''$(DataPath)\player_appearances.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'player_appearances', COUNT(*) FROM bronze.player_appearances;
@@ -275,9 +261,7 @@ CREATE TABLE bronze.penalty_kicks (
     converted                    NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.penalty_kicks
-FROM '$(DataPath)\penalty_kicks.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.penalty_kicks FROM ''$(DataPath)\penalty_kicks.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'penalty_kicks', COUNT(*) FROM bronze.penalty_kicks;

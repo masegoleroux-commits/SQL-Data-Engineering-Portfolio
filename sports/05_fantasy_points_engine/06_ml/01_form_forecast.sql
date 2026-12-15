@@ -67,7 +67,9 @@ UNION ALL
 SELECT 'MAE: blend of the two',     AVG(ABS(actual_points - (form_forecast + game_forecast) / 2)) FROM ml.form_forecast
 UNION ALL
 SELECT 'MAE: always forecast the overall average',
-       AVG(ABS(actual_points - (SELECT AVG(1.0 * actual_points) FROM ml.form_forecast))) FROM ml.form_forecast;
+       AVG(ABS(f.actual_points - a.avg_points))
+FROM ml.form_forecast AS f
+CROSS JOIN (SELECT AVG(1.0 * actual_points) AS avg_points FROM ml.form_forecast) AS a;
 
 SELECT metric_name, metric_value FROM ml.forecast_metric ORDER BY metric_value DESC;
 GO

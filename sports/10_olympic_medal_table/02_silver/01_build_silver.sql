@@ -34,7 +34,7 @@ FROM bronze.noc_regions
 UNION ALL
 SELECT o.noc, o.region, o.reason, 1
 FROM ops.noc_region_override AS o
-WHERE o.noc NOT IN (SELECT noc FROM bronze.noc_regions);
+WHERE NOT EXISTS (SELECT 1 FROM bronze.noc_regions AS b WHERE b.noc = o.noc);
 GO
 
 CREATE TABLE silver.entry (

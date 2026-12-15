@@ -8,7 +8,7 @@ A compact SQL Server project over FiveThirtyEight's RAPTOR player ratings for 20
 
 **Skills shown:** sample-size rules as business parameters, SCD Type 2 with gaps and islands, unpivot with `CROSS APPLY (VALUES ...)`, z-scores and `PERCENT_RANK`, self-join similarity search, `LAG` for year-on-year change.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## Data stages
 
@@ -34,7 +34,7 @@ Step 2 matters more than it looks. The raw file contains ratings from +72 to −
 
 Step 4 found real name changes: Enes Kanter became Enes Freedom in 2021, and several players appear both with and without full stops (P.J. Tucker / PJ Tucker). The player ID is the key; `dim_player` keeps each name with the seasons it covers, built with the same gaps-and-islands method as a franchise history.
 
-<!-- <img src="screenshots/02_name_history.png" width="800" height="400" alt="Name history"> -->
+<img src="screenshots/02_name_history.png" width="800" height="400" alt="Name history">
 
 ## Quality checks
 
@@ -65,7 +65,7 @@ Step 4 found real name changes: Enes Kanter became Enes Freedom in 2021, and sev
 
 The output is easy to sense-check. Stephen Curry's closest match is Kevin Durant in 2015-16 (similarity 0.53). Nikola Jokic's best match scores only 0.25: his MVP season had no close equivalent in the data, which is what a similarity search should say about an outlier.
 
-<!-- <img src="screenshots/03_similar_players.png" width="800" height="400" alt="Similar players"> -->
+<img src="screenshots/03_similar_players.png" width="800" height="400" alt="Similar players">
 
 ## How to run
 

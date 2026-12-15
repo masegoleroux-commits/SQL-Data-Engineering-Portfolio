@@ -37,9 +37,7 @@ CREATE TABLE bronze.fpl_teams (
     pulse_id                     NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.fpl_teams
-FROM '$(DataPath)\fpl_teams.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.fpl_teams FROM ''$(DataPath)\fpl_teams.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.fpl_player_gameweeks;
 CREATE TABLE bronze.fpl_player_gameweeks (
@@ -86,9 +84,7 @@ CREATE TABLE bronze.fpl_player_gameweeks (
     gw                           NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.fpl_player_gameweeks
-FROM '$(DataPath)\fpl_player_gameweeks.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.fpl_player_gameweeks FROM ''$(DataPath)\fpl_player_gameweeks.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'fpl_teams', COUNT(*) FROM bronze.fpl_teams UNION ALL

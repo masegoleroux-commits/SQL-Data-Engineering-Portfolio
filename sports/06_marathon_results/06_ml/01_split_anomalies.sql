@@ -104,10 +104,10 @@ GROUP BY profile
 ORDER BY runners DESC;
 
 -- where in the race slowdowns start
-SELECT c.checkpoint AS first_flagged_at, COUNT(*) AS runners
+SELECT c.checkpoint_name AS first_flagged_at, COUNT(*) AS runners
 FROM ml.runner_pacing_profile AS p
 INNER JOIN gold.dim_checkpoint AS c ON c.checkpoint_no = p.first_flag_at
 WHERE p.slow_flags > 0
-GROUP BY c.checkpoint_no, c.checkpoint
+GROUP BY c.checkpoint_no, c.checkpoint_name
 ORDER BY c.checkpoint_no;
 GO

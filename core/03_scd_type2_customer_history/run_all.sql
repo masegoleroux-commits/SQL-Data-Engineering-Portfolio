@@ -10,6 +10,8 @@
    Command line:
      sqlcmd -S .\SQLEXPRESS -E -I -i run_all.sql -v RepoPath="C:\SQL_Boulevard\core\03_scd_type2_customer_history"
 ============================================================================= */
+ use master 
+ go 
 
 :setvar RepoPath C:\SQL_Boulevard\core\03_scd_type2_customer_history
 :on error exit

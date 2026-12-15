@@ -86,9 +86,10 @@ UNION ALL
 SELECT 'test MAE: finish = grid', AVG(ABS(1.0 * finish_position - grid_position)) FROM ml.prediction
 UNION ALL
 SELECT 'test R squared: fitted line',
-       1 - SUM(SQUARE(finish_position - predicted))
-         / SUM(SQUARE(finish_position - (SELECT AVG(1.0 * finish_position) FROM ml.prediction)))
-FROM ml.prediction;
+       1 - SUM(SQUARE(p.finish_position - p.predicted))
+         / SUM(SQUARE(p.finish_position - a.avg_finish))
+FROM ml.prediction AS p
+CROSS JOIN (SELECT AVG(1.0 * finish_position) AS avg_finish FROM ml.prediction) AS a;
 
 SELECT metric_name, metric_value FROM ml.model_metric ORDER BY metric_name;
 GO

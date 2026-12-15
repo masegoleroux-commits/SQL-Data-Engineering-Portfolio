@@ -61,7 +61,7 @@ ORDER BY finishers DESC;
 GO
 
 /* ---- 4. Average pace through the race, by finishing group ---------------- */
-SELECT c.checkpoint,
+SELECT c.checkpoint_name,
        CAST(AVG(CASE WHEN r.finish_seconds <  3 * 3600 THEN s.sec_per_km END) AS DECIMAL(6, 1)) AS sub_3h,
        CAST(AVG(CASE WHEN r.finish_seconds >= 3 * 3600 AND r.finish_seconds < 4 * 3600 THEN s.sec_per_km END) AS DECIMAL(6, 1)) AS h3_to_4,
        CAST(AVG(CASE WHEN r.finish_seconds >= 4 * 3600 THEN s.sec_per_km END) AS DECIMAL(6, 1)) AS over_4h
@@ -69,6 +69,6 @@ FROM gold.fact_segment AS s
 INNER JOIN gold.fact_result    AS r ON r.bib = s.bib
 INNER JOIN gold.dim_checkpoint AS c ON c.checkpoint_no = s.to_checkpoint
 WHERE s.from_checkpoint = s.to_checkpoint - 1 OR (s.from_checkpoint IS NULL AND s.to_checkpoint = 1)
-GROUP BY c.checkpoint_no, c.checkpoint
+GROUP BY c.checkpoint_no, c.checkpoint_name
 ORDER BY c.checkpoint_no;
 GO

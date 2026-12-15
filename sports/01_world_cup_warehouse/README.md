@@ -8,7 +8,7 @@ A SQL Server warehouse built from every FIFA World Cup match since 1930: 30 tour
 
 **Skills shown:** medallion layering, data cleaning with an audit trail, quarantine of bad rows, star schema design, surrogate keys, layer-to-layer reconciliation, business parameters, window functions, set-based model training and evaluation.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## The problem
 
@@ -52,12 +52,12 @@ gold     star schema + v_team_tournament
 
 When a match fails a rule, its goals and cards are quarantined with it (`PARENT_MATCH_QUARANTINED`), so no fact row is ever left pointing at a missing match.
 
-<!-- <img src="screenshots/02_cleaning_log.png" width="800" height="400" alt="Cleaning log"> -->
+<img src="screenshots/02_cleaning_log.png" width="800" height="400" alt="Cleaning log">
 
 ### Gold: model it for questions
 `03_gold/01_build_star_schema.sql` builds four dimensions and four facts. The key design choice is `fact_team_match`, which stores every match twice, once from each team's side. A question like "how many goals has Brazil scored" becomes a simple `SUM(goals_for)` instead of a pair of CASE expressions over home and away columns.
 
-<!-- <img src="screenshots/04_star_schema.png" width="800" height="400" alt="Star schema"> -->
+<img src="screenshots/04_star_schema.png" width="800" height="400" alt="Star schema">
 
 | Table | Grain |
 |---|---|
@@ -78,7 +78,7 @@ Full column notes and grain definitions are in [`docs/data_dictionary.md`](docs/
 
 The knockout check found four drawn knockout matches from 1934 and 1938. They are correct: before penalty shootouts existed, those games were replayed. The check now allows a draw when the match is flagged as replayed.
 
-<!-- <img src="screenshots/03_quality_checks.png" width="800" height="400" alt="Quality checks"> -->
+<img src="screenshots/03_quality_checks.png" width="800" height="400" alt="Quality checks">
 
 ## Business parameters
 
@@ -107,7 +107,7 @@ Changing a value and re-running `05_analysis` or `06_ml` changes the result with
 5. Penalty shootout records by team
 6. How far each team went at each tournament
 
-<!-- <img src="screenshots/05_all_time_table.png" width="800" height="400" alt="All time table"> -->
+<img src="screenshots/05_all_time_table.png" width="800" height="400" alt="All time table">
 
 ## Match prediction model
 
@@ -128,7 +128,7 @@ Changing a value and re-running `05_analysis` or `06_ml` changes the result with
 
 The model beats the baseline by about 11 points on unseen tournaments. It also learned something real: the best band is zero, meaning it never predicts a draw. Draws happen in about one match in five, but they are hard to see coming from history alone, so guessing the stronger side wins more often than any draw rule does. The confusion matrix at the end of the script shows exactly where it goes wrong.
 
-<!-- <img src="screenshots/06_model_metrics.png" width="800" height="400" alt="Model metrics"> -->
+<img src="screenshots/06_model_metrics.png" width="800" height="400" alt="Model metrics">
 
 ## How to run
 

@@ -8,7 +8,7 @@ A compact SQL Server project on optical tracking data from a full professional f
 
 **Skills shown:** multi-row header files, metadata-driven unpivot, unit conversion, LAG-based speed with gap handling, physical plausibility rules, gaps and islands for sprint detection, set-based nearest-neighbour search, cross-source validation.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## The file layout problem
 
@@ -50,7 +50,7 @@ Loading by header name is impossible. `01_bronze/01_load_bronze.sql` loads the d
 
 **Sprints** are found with gaps and islands: for samples above 7 m/s, `frame / 5 − ROW_NUMBER()` is constant along an unbroken run, so it labels each sprint. Runs shorter than one second are dropped.
 
-<!-- <img src="screenshots/02_sprints.png" width="800" height="400" alt="Sprints"> -->
+<img src="screenshots/02_sprints.png" width="800" height="400" alt="Sprints">
 
 ## Quality checks
 
@@ -80,7 +80,7 @@ Loading by header name is impossible. `01_bronze/01_load_bronze.sql` loads the d
 4. Most frequent passing pairs
 5. **Event log vs tracking:** at the moment each pass is logged, the passer should be next to the ball. For 775 passes, 99% have the passer within 5 m, which shows the two sources line up and points to the few passes worth reviewing
 
-<!-- <img src="screenshots/03_physical.png" width="800" height="400" alt="Physical"> -->
+<img src="screenshots/03_physical.png" width="800" height="400" alt="Physical">
 
 ## Possession inference
 `06_ml/01_possession_inference.sql` works out who has the ball from positions alone:
@@ -99,7 +99,7 @@ Loading by header name is impossible. `01_bronze/01_load_bronze.sql` loads the d
 
 Tracking alone reproduces the coded possession picture to within about 1.5 points and agrees with the passing team 96% of the time, with no manual coding.
 
-<!-- <img src="screenshots/04_possession.png" width="800" height="400" alt="Possession"> -->
+<img src="screenshots/04_possession.png" width="800" height="400" alt="Possession">
 
 ## How to run
 

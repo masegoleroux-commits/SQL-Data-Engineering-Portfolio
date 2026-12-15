@@ -37,8 +37,10 @@ AS
 BEGIN
     IF @text IS NULL RETURN NULL;
 
-    DECLARE @out NVARCHAR(200) = LOWER(@text),
-            @i   INT = 1;
+    DECLARE @out NVARCHAR(200),
+            @i   INT;
+    SET @out = LOWER(@text);
+    SET @i = 1;
 
     WHILE @i <= LEN(@out)
     BEGIN

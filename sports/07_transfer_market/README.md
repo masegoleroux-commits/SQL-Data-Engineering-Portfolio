@@ -8,7 +8,7 @@ A compact SQL Server project on 30 years of Premier League transfers (1992-93 to
 
 **Skills shown:** pattern-based text parsing, reconciliation against the source's own derived column, exact-duplicate removal, alias learning from evidence, mirror-row de-duplication, two fact tables at two different grains, an inflation index.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## The fee column
 
@@ -39,7 +39,7 @@ When Leicester buy a player from Tottenham, Leicester's record says "in, from **
 
 48 aliases learned. The stray votes (a player who passed through a third club in the same window, or values like "Without Club") are filtered out by the two thresholds and a non-club list. A mapping that would normally be typed by hand is inferred, scored and explained.
 
-<!-- <img src="screenshots/02_aliases.png" width="800" height="400" alt="Aliases"> -->
+<img src="screenshots/02_aliases.png" width="800" height="400" alt="Aliases">
 
 ## Data stages
 
@@ -91,7 +91,7 @@ Reference tables: `ops.non_club_value`, `ops.position_group`.
 4. How moves are done over time: loans, free transfers, fees and unknown fees
 5. Average fee and age by position since 2015
 
-<!-- <img src="screenshots/03_inflation.png" width="800" height="400" alt="Inflation"> -->
+<img src="screenshots/03_inflation.png" width="800" height="400" alt="Inflation">
 
 ## How to run
 

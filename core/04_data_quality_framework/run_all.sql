@@ -30,7 +30,7 @@ USE DataQuality;
 EXEC dq.usp_run_checks @run_label = N'Initial load';
 SELECT ru.rule_code, r.status, r.failed_rows, r.failed_pct
 FROM dq.result AS r
-INNER JOIN dq.rule AS ru ON ru.rule_id = r.rule_id
+INNER JOIN dq.rule_catalog AS ru ON ru.rule_id = r.rule_id
 WHERE r.run_id = (SELECT MAX(run_id) FROM dq.run) AND r.status <> 'PASS'
 ORDER BY r.status, ru.rule_code;
 GO

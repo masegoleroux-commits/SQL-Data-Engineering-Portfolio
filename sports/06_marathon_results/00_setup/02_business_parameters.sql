@@ -31,14 +31,14 @@ INSERT INTO ops.age_group VALUES
     ('50-54', 50, 54), ('55-59', 55, 59), ('60-64', 60, 64), ('65-69', 65, 69),
     ('70-74', 70, 74), ('75-79', 75, 79), ('80+',   80, 120);
 
-DROP TABLE IF EXISTS ops.checkpoint;
-CREATE TABLE ops.checkpoint (
+DROP TABLE IF EXISTS ops.checkpoint_ref;
+CREATE TABLE ops.checkpoint_ref (
     checkpoint_no  INT            NOT NULL PRIMARY KEY,
-    checkpoint     VARCHAR(10)    NOT NULL UNIQUE,
+    checkpoint_name     VARCHAR(10)    NOT NULL UNIQUE,
     km             DECIMAL(7, 4)  NOT NULL
 );
 
-INSERT INTO ops.checkpoint VALUES
+INSERT INTO ops.checkpoint_ref VALUES
     (1, '5K', 5), (2, '10K', 10), (3, '15K', 15), (4, '20K', 20), (5, 'Half', 21.0975),
     (6, '25K', 25), (7, '30K', 30), (8, '35K', 35), (9, '40K', 40), (10, 'Finish', 42.195);
 GO

@@ -31,7 +31,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    MERGE dq.rule AS t
+    MERGE dq.rule_catalog AS t
     USING (SELECT @rule_code AS rule_code) AS s
         ON t.rule_code = s.rule_code
     WHEN MATCHED THEN

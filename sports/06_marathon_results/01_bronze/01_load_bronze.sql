@@ -40,9 +40,7 @@ CREATE TABLE bronze.boston_marathon_2016 (
     division                     NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.boston_marathon_2016
-FROM '$(DataPath)\boston_marathon_2016.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.boston_marathon_2016 FROM ''$(DataPath)\boston_marathon_2016.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'boston_marathon_2016', COUNT(*) FROM bronze.boston_marathon_2016;

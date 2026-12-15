@@ -8,7 +8,7 @@ Three seasons (2022/23 to 2024/25) of results and match statistics for the Premi
 
 **Skills shown:** layered pipeline (raw, staging, clean, model), `BULK INSERT` with delivery logging, `TRY_CONVERT` with error counting, team-name standardisation, quarantine with reason codes, a cleaning log, star schema with two fact grains, leakage-safe features, Elo ratings, probability calibration, Brier score and log loss, business parameters in a table.
 
-<!-- <img src="screenshots/01_cleaning_log.png" width="800" height="400" alt="Cleaning log"> -->
+<img src="screenshots/01_cleaning_log.png" width="800" height="400" alt="Cleaning log">
 
 ## Stages
 
@@ -36,9 +36,9 @@ Three seasons (2022/23 to 2024/25) of results and match statistics for the Premi
 
 Rows with missing statistics are kept and flagged, not dropped, because the result is still valid for the league table.
 
-<!-- <img src="screenshots/02_quarantine.png" width="800" height="400" alt="Quarantine"> -->
+<img src="screenshots/02_quarantine.png" width="800" height="400" alt="Quarantine">
 
-<!-- <img src="screenshots/03_league_table.png" width="800" height="400" alt="League table"> -->
+<img src="screenshots/03_league_table.png" width="800" height="400" alt="League table">
 
 ## Business parameters (`cfg.business_parameter`)
 
@@ -53,7 +53,7 @@ Points for a win and a draw, the form window (5 matches), Elo starting rating (1
 
 `ml.v_training_dataset` is the hand-over point to a data scientist: one row per match with everything known before kick-off and the result as the label.
 
-<!-- <img src="screenshots/04_model_evaluation.png" width="800" height="400" alt="Model evaluation"> -->
+<img src="screenshots/04_model_evaluation.png" width="800" height="400" alt="Model evaluation">
 
 ## Tests
 
@@ -65,7 +65,7 @@ Points for a win and a draw, the form window (5 matches), Elo starting rating (1
 - features: no form history before a team's first match; form uses earlier matches only
 - Elo and model: expected scores between 0 and 1; ratings chain from match to match; probabilities add to 1; calibration uses only the training season; the model beats the baseline
 
-<!-- <img src="screenshots/05_tests.png" width="800" height="400" alt="Tests"> -->
+<img src="screenshots/05_tests.png" width="800" height="400" alt="Tests">
 
 ## How to run
 

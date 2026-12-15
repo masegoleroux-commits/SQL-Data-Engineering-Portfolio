@@ -13,7 +13,7 @@ AS
 SELECT ru.rule_code, ru.quality_dimension, ru.target_table, ru.severity,
        r.status, r.failed_rows, r.total_rows, r.failed_pct, r.failed_sample, r.error_message,
        r.run_id, rn.started_at
-FROM dq.rule AS ru
+FROM dq.rule_catalog AS ru
 CROSS APPLY (SELECT TOP (1) res.*
              FROM dq.result AS res
              WHERE res.rule_id = ru.rule_id
@@ -49,7 +49,7 @@ SELECT r.run_id,
             ELSE 'no change' END AS trend
 FROM dq.result AS r
 INNER JOIN dq.run  AS rn ON rn.run_id  = r.run_id
-INNER JOIN dq.rule AS ru ON ru.rule_id = r.rule_id;
+INNER JOIN dq.rule_catalog AS ru ON ru.rule_id = r.rule_id;
 GO
 
 -- 1. Run history
@@ -70,7 +70,7 @@ ORDER BY rule_code;
 -- 4. Example of a failing-row sample, stored as JSON, shown as a table
 SELECT j.customer_id, j.email
 FROM dq.result AS r
-INNER JOIN dq.rule AS ru ON ru.rule_id = r.rule_id
+INNER JOIN dq.rule_catalog AS ru ON ru.rule_id = r.rule_id
 CROSS APPLY OPENJSON(r.failed_sample) WITH (customer_id INT, email NVARCHAR(150)) AS j
 WHERE ru.rule_code = 'CUS_EMAIL_FORMAT'
   AND r.run_id = (SELECT MIN(run_id) FROM dq.run);

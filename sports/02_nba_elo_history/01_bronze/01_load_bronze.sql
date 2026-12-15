@@ -39,9 +39,7 @@ CREATE TABLE bronze.nba_elo_games (
     notes                        NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.nba_elo_games
-FROM '$(DataPath)\nba_elo_games.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.nba_elo_games FROM ''$(DataPath)\nba_elo_games.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'nba_elo_games', COUNT(*) FROM bronze.nba_elo_games;

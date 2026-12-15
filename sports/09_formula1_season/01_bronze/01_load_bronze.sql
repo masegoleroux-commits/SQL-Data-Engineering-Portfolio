@@ -31,9 +31,7 @@ CREATE TABLE bronze.calendar (
     drs_zones                    NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.calendar
-FROM '$(DataPath)\calendar.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.calendar FROM ''$(DataPath)\calendar.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.teams;
 CREATE TABLE bronze.teams (
@@ -51,9 +49,7 @@ CREATE TABLE bronze.teams (
     fastest_laps                 NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.teams
-FROM '$(DataPath)\teams.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.teams FROM ''$(DataPath)\teams.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.drivers;
 CREATE TABLE bronze.drivers (
@@ -72,9 +68,7 @@ CREATE TABLE bronze.drivers (
     place_of_birth               NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.drivers
-FROM '$(DataPath)\drivers.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.drivers FROM ''$(DataPath)\drivers.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0d0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.qualifying_results;
 CREATE TABLE bronze.qualifying_results (
@@ -89,9 +83,7 @@ CREATE TABLE bronze.qualifying_results (
     laps                         NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.qualifying_results
-FROM '$(DataPath)\qualifying_results.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.qualifying_results FROM ''$(DataPath)\qualifying_results.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.sprint_results;
 CREATE TABLE bronze.sprint_results (
@@ -106,9 +98,7 @@ CREATE TABLE bronze.sprint_results (
     points                       NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.sprint_results
-FROM '$(DataPath)\sprint_results.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.sprint_results FROM ''$(DataPath)\sprint_results.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 DROP TABLE IF EXISTS bronze.race_results;
 CREATE TABLE bronze.race_results (
@@ -125,9 +115,7 @@ CREATE TABLE bronze.race_results (
     fastest_lap_time             NVARCHAR(200) NULL
 );
 
-BULK INSERT bronze.race_results
-FROM '$(DataPath)\race_results.csv'
-WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+EXEC (N'BULK INSERT bronze.race_results FROM ''$(DataPath)\race_results.csv'' WITH (FORMAT = ''CSV'', FIRSTROW = 2, CODEPAGE = ''65001'', ROWTERMINATOR = ''0x0a'', TABLOCK);');
 
 INSERT INTO ops.load_log (layer, table_name, row_count)
 SELECT 'bronze', 'calendar', COUNT(*) FROM bronze.calendar UNION ALL

@@ -8,7 +8,7 @@ A compact SQL Server project on every Summer and Winter Olympics from 1992 to 20
 
 **Skills shown:** grain definition and enforcement, deriving a fact at a coarser grain, reconciliation against an external reference, unusual line endings, reference-data overrides, host-effect analysis, a two-input forecast in SQL.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## The grain problem
 
@@ -65,7 +65,7 @@ Reference tables: `ops.host_city`, `ops.noc_region_override`, `ops.reference_med
 3. Host effect: medals at home against the same country's average at other Games of the same season
 4. Medals per 100 athletes sent
 
-<!-- <img src="screenshots/02_medal_table.png" width="800" height="400" alt="Medal table"> -->
+<img src="screenshots/02_medal_table.png" width="800" height="400" alt="Medal table">
 
 ## Medal forecast
 `06_ml/01_medal_forecast.sql` forecasts each country's medals from its previous Games of the same season, plus a host bonus: `medals = a + b × previous + c × is_host`. The host bonus is estimated first (hosts won 9.5 more medals than at their previous Games in the training years), then `a` and `b` are fitted by least squares on the rest. Trained on 1992-2010, tested on 2012-2016.
@@ -80,7 +80,7 @@ Reference tables: `ops.host_city`, `ops.noc_region_override`, `ops.reference_med
 
 Over all countries the model is slightly worse than "same as last time", because most countries win zero or one medal and a small intercept nudges them the wrong way. For the countries that matter most to a medal table, the model is better, and the host term is the reason: Great Britain went from 48 medals to 65 at London 2012, and Russia from 15 to 33 at Sochi 2014. The model predicted 57 and 24; "same as last time" predicted 48 and 15. Brazil, which the bonus over-predicted (26 against 19), shows that a single average host effect is a simplification.
 
-<!-- <img src="screenshots/03_forecast.png" width="800" height="400" alt="Forecast"> -->
+<img src="screenshots/03_forecast.png" width="800" height="400" alt="Forecast">
 
 ## How to run
 

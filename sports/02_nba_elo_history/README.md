@@ -8,7 +8,7 @@ A SQL Server warehouse over 69 seasons of professional basketball (NBA and ABA, 
 
 **Skills shown:** de-duplicating mirrored rows, Slowly Changing Dimension Type 2 built with gaps-and-islands, window functions (LAG, running SUM, ROW_NUMBER), zero-sum and continuity checks, a trained and tested probability model with calibration.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## The problem
 
@@ -56,7 +56,7 @@ Before anything is typed, each game's two rows are compared. A clean game has ex
 
 Silver keeps both shapes on purpose. `team_game` is right for anything about one team's season. `game` is right for anything about matchups, such as home-court advantage.
 
-<!-- <img src="screenshots/02_cleaning_log.png" width="800" height="400" alt="Cleaning log"> -->
+<img src="screenshots/02_cleaning_log.png" width="800" height="400" alt="Cleaning log">
 
 ### Gold: the Type 2 team dimension
 `dim_team` has one row per spell a franchise spent under one team code, with `valid_from`, `valid_to`, `version_no` and `is_current`. It is built with a gaps-and-islands pattern:
@@ -77,7 +77,7 @@ Facts look up their team key by code **and** season, so every game points to the
 | `dim_team` | one franchise under one code for one unbroken run of seasons |
 | `v_franchise_season` | one franchise in one season |
 
-<!-- <img src="screenshots/04_star_schema.png" width="800" height="400" alt="Star schema"> -->
+<img src="screenshots/04_star_schema.png" width="800" height="400" alt="Star schema">
 
 ## Quality checks
 
@@ -90,7 +90,7 @@ Facts look up their team key by code **and** season, so every game points to the
 
 The continuity check skips the change between seasons on purpose. Ratings are pulled back toward the league average each summer, so they are not expected to match there.
 
-<!-- <img src="screenshots/03_quality_checks.png" width="800" height="400" alt="Quality checks"> -->
+<img src="screenshots/03_quality_checks.png" width="800" height="400" alt="Quality checks">
 
 ## Business parameters
 
@@ -115,7 +115,7 @@ The continuity check skips the change between seasons on purpose. Ratings are pu
 5. The best-rated team at the end of each season compared with the champion
 6. Rating in the last season before each relocation compared with the first season after
 
-<!-- <img src="screenshots/05_streaks.png" width="800" height="400" alt="Streaks"> -->
+<img src="screenshots/05_streaks.png" width="800" height="400" alt="Streaks">
 
 ## Win probability model
 
@@ -141,7 +141,7 @@ The model learned a home-court value of 110 points from the data alone. FiveThir
 
 The calibration table checks whether the probabilities can be trusted: of the games the model gave a 75% chance, about 72% were home wins. The model is slightly overconfident in the middle of the range, which fits query 3: the home-win rate fell from about 65% in the 1980s to under 60% in the 2010s, so a home edge learned on older seasons is a little too generous for newer ones.
 
-<!-- <img src="screenshots/06_model_metrics.png" width="800" height="400" alt="Model metrics"> -->
+<img src="screenshots/06_model_metrics.png" width="800" height="400" alt="Model metrics">
 
 ## How to run
 

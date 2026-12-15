@@ -8,7 +8,7 @@ A SQL Server pipeline that ingests six seasons (2019-20 to 2024-25) of the Premi
 
 **Skills shown:** JSON ingestion with `OPENJSON` and `JSON_VALUE`, envelope/payload landing pattern, entity resolution with explainable scoring, data steward overrides, handling incomplete and cancelled records, star schema, round-robin integrity checks, a train / validation / test model in T-SQL.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## The problem
 
@@ -60,7 +60,7 @@ Each source file is wrapped in an envelope that records where it came from, then
 ### Silver step 1: shred the JSON
 `02_silver/01_shred_json.sql` checks every document with `ISJSON`, then uses `OPENJSON ... WITH` to turn the envelope into `silver.source_file` and the `matches` array into `silver.match_raw`. Scores are read with array paths such as `'$.score.ft[0]'`. Missing paths come back as NULL instead of failing, which is what lets non-uniform documents load cleanly.
 
-<!-- <img src="screenshots/02_openjson.png" width="800" height="400" alt="Openjson"> -->
+<img src="screenshots/02_openjson.png" width="800" height="400" alt="Openjson">
 
 ### Silver step 2: team name resolution`02_silver/02_resolve_team_names.sql` decides which names belong to the same club, using two kinds of evidence:
 
@@ -80,7 +80,7 @@ Two cases cannot be solved from words: "Bor. Mönchengladbach" (an abbreviation)
 
 **Result:** 138 pairs compared, 37 merged automatically, 2 by override, 0 false merges.
 
-<!-- <img src="screenshots/03_name_resolution.png" width="800" height="400" alt="Name resolution"> -->
+<img src="screenshots/03_name_resolution.png" width="800" height="400" alt="Name resolution">
 
 ### Silver step 3: typed matches
 `02_silver/03_build_match.sql` applies types and canonical names and gives every match a status:
@@ -109,7 +109,7 @@ Full cleaning log:
 | 11 | Matches with no kick-off time | 101 |
 | 12 | `Matchday 12` text converted to a number | 10,808 |
 
-<!-- <img src="screenshots/04_cleaning_log.png" width="800" height="400" alt="Cleaning log"> -->
+<img src="screenshots/04_cleaning_log.png" width="800" height="400" alt="Cleaning log">
 
 ### Gold
 | Table | Grain |
@@ -128,7 +128,7 @@ The league table ranks on points, goal difference, then goals scored. La Liga an
 - **Entity resolution:** in a double round robin every home/away pairing happens exactly once per season, and a season has `teams × (teams − 1)` matches. If a club were still split across two names, both checks would fail. Also: every canonical name maps to itself, and no accepted pair shares a season.
 - **Business rules:** every counted match has a full-time score; half-time goals never exceed full-time goals; points in each table equal 3 per decisive match plus 2 per draw.
 
-<!-- <img src="screenshots/05_quality_checks.png" width="800" height="400" alt="Quality checks"> -->
+<img src="screenshots/05_quality_checks.png" width="800" height="400" alt="Quality checks">
 
 ## Business parameters
 
@@ -165,7 +165,7 @@ The 2020-21 season was played almost entirely without fans, which turns the data
 | Bundesliga | 43.4 | 42.2 |
 | Serie A | 41.0 | 40.9 |
 
-<!-- <img src="screenshots/06_home_advantage.png" width="800" height="400" alt="Home advantage"> -->
+<img src="screenshots/06_home_advantage.png" width="800" height="400" alt="Home advantage">
 
 ## Poisson goals model
 
@@ -189,7 +189,7 @@ The data is split three ways so that the test seasons are never used to make a c
 
 Log loss is the main measure because the model produces probabilities, and a good probability matters more than a right guess. A shrinkage of 0.7 means past seasons' form is a useful but imperfect guide: about 70% of a club's past difference from average carries into the next season.
 
-<!-- <img src="screenshots/07_model_metrics.png" width="800" height="400" alt="Model metrics"> -->
+<img src="screenshots/07_model_metrics.png" width="800" height="400" alt="Model metrics">
 
 ## How to run
 

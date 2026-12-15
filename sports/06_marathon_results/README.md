@@ -8,7 +8,7 @@ A compact SQL Server project on the full results of the 2016 Boston Marathon: 26
 
 **Skills shown:** text-to-duration parsing, wide-to-long unpivot, LAG over recorded values only (bridging missing mats), reconciliation of segments to totals, ordering checks where ranks cannot be recomputed, median without `PERCENTILE_CONT`, field-relative z-scores for anomaly detection.
 
-<!-- <img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all"> -->
+<img src="screenshots/01_run_all.png" width="800" height="400" alt="Run all">
 
 ## Data stages
 
@@ -35,7 +35,7 @@ Times are converted from `H:MM:SS` text to seconds once, on the long-format spli
 
 **Missing mats.** When a mat did not record a runner, the next segment runs from the last mat that did. `LAG` is applied over recorded times only, so no time is lost and every runner's segments still add up to the finish.
 
-<!-- <img src="screenshots/02_segments.png" width="800" height="400" alt="Segments"> -->
+<img src="screenshots/02_segments.png" width="800" height="400" alt="Segments">
 
 ## Quality checks
 
@@ -53,7 +53,7 @@ Times are converted from `H:MM:SS` text to seconds once, on the long-format spli
 | `wall_slowdown_pct` | 20 | "Hitting the wall" analysis |
 | `min_country_runners` | 50 | Country report |
 
-Reference tables `ops.age_group` (Boston qualifying bands) and `ops.checkpoint` (mat distances) can be changed the same way.
+Reference tables `ops.age_group` (Boston qualifying bands) and `ops.checkpoint_ref` (mat distances) can be changed the same way.
 
 ## Analysis
 
@@ -78,7 +78,7 @@ So each segment becomes a **relative pace** (segment pace ÷ the runner's whole-
 
 Slowdowns become more common as the race goes on and peak at the 35K mat, which matches where the Newton hills end and fatigue sets in. No segment was faster than the plausibility guard, which is a useful result in itself: the timing data shows no missed-mat errors of that kind.
 
-<!-- <img src="screenshots/03_anomalies.png" width="800" height="400" alt="Anomalies"> -->
+<img src="screenshots/03_anomalies.png" width="800" height="400" alt="Anomalies">
 
 ## How to run
 
